@@ -1,0 +1,161 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Analyse" {
+    interface Analyseur {
+        + analyserPackage(nomPackage : String) : List<ClasseModele>
+    }
+
+    class IntrospectionSAE {
+        + analyserClasse(classe : Class<?>) : ClasseModele
+        + analyserHeritage(classe : Class<?>) : List<String>
+        + analyserPackage(nomPackage : String) : List<ClasseModele>
+    }
+
+    Analyseur <|.. IntrospectionSAE
+}
+
+package "modele" {
+    interface Sujet {
+        + ajouterObservateur(observateur : Observateur) : void
+        + retirerObservateur(observateur : Observateur) : void
+        + notifierObservateurs() : void
+    }
+
+    interface Observateur {
+        + actualiser(modele : PackageModele) : void
+    }
+
+    class ClasseModele {
+        - nom : String
+        - attributs : List<String>
+        - constructeurs : List<String>
+        - methodes : List<String>
+        - heritage : List<String>
+        + ClasseModele(nom : String, attributs : List<String>, constructeurs : List<String>, methodes : List<String>, heritage : List<String>)
+        + getNom() : String
+        + getAttributs() : List<String>
+        + getConstructeurs() : List<String>
+        + getMethodes() : List<String>
+        + getHeritage() : List<String>
+    }
+
+    class PackageModele {
+        - classes : List<ClasseModele>
+        - observateurs : List<Observateur>
+        + ajouterClasse(classe : ClasseModele) : void
+        + remplacerClasses(nouvellesClasses : List<ClasseModele>) : void
+        + getClasses() : List<ClasseModele>
+        + ajouterObservateur(observateur : Observateur) : void
+        + retirerObservateur(observateur : Observateur) : void
+        + notifierObservateurs() : void
+    }
+
+    Sujet <|.. PackageModele
+    PackageModele "1" o--> "0..*" ClasseModele : -classes
+    PackageModele "1" o--> "0..*" Observateur : -observateurs
+}
+
+package "controleur" {
+    class Controleur {
+        - analyseur : Analyseur
+        - vue : Vue
+        - modele : PackageModele
+        + Controleur(analyseur : Analyseur, vue : Vue)
+        + lancerAnalyse(nomPackage : String) : void
+    }
+}
+
+package "vue" {
+    interface Vue {
+        + demanderNomPackage(actionAnalyse : Consumer<String>) : void
+        + afficher(modele : PackageModele) : void
+        + afficherErreur(message : String) : void
+        + actualiser(modele : PackageModele) : void
+    }
+
+    class ConsoleVue {
+        + demanderNomPackage(actionAnalyse : Consumer<String>) : void
+        + afficher(modele : PackageModele) : void
+        + afficherErreur(message : String) : void
+    }
+
+    abstract class ElementDiagramme {
+        + {abstract} decrire() : String
+        + {abstract} ajouter(element : ElementDiagramme) : boolean
+    }
+
+    class ClasseGraphique {
+        # classe : ClasseModele
+        + ClasseGraphique(c : ClasseModele)
+        + ajouter(element : ElementDiagramme) : boolean
+        + decrire() : String
+    }
+
+    class PackageGraphique {
+        # nom : String
+        # elements : List<ElementDiagramme>
+        + PackageGraphique(nom : String)
+        + ajouter(element : ElementDiagramme) : boolean
+        + retirer(element : ElementDiagramme) : boolean
+        + getEnfant(position : int) : ElementDiagramme
+        + decrire() : String
+    }
+
+    class Composite {
+        + {static} main(args : String[]) : void
+    }
+
+    Vue <|.. ConsoleVue
+    ElementDiagramme <|-- ClasseGraphique
+    ElementDiagramme <|-- PackageGraphique
+}
+
+package "com.example.sae_szelest_marin_rorh" {
+    class Main {
+        + {static} main(args : String[]) : void
+    }
+
+    class Launcher {
+        + {static} main(args : String[]) : void
+    }
+
+    class JavaFx {
+        - zoneTexte : TextArea
+        - afficherClasses : CheckBox
+        - afficherRelations : CheckBox
+        - afficherAttributs : CheckBox
+        - afficherMethodes : CheckBox
+        - afficherParentsEtInterfaces : CheckBox
+        + JavaFx()
+        - creerBarreOutils() : HBox
+        - creerPanneauExplorateur() : VBox
+        - creerZoneTexte() : TextArea
+        - caseAffichage(texte : String, active : boolean) : CheckBox
+        - bouton(texte : String, style : String) : Button
+    }
+
+    Launcher ..> JavaFx
+}
+
+' Relations inter-packages
+Observateur <|-- Vue
+IntrospectionSAE ..> ClasseModele
+
+Controleur --> "1" Analyseur : -analyseur
+Controleur --> "1" Vue : -vue
+Controleur *--> "1" PackageModele : -modele
+Controleur ..> ClasseModele
+
+ClasseGraphique --> "1" ClasseModele : #classe
+Composite ..> IntrospectionSAE
+Composite ..> ElementDiagramme
+Composite ..> PackageGraphique
+Composite ..> ClasseGraphique
+
+Main ..> ConsoleVue
+Main ..> Controleur
+Main ..> IntrospectionSAE
+
+@enduml
