@@ -11,12 +11,14 @@ public class ClasseModele {
     private final List<String> attributs;
     private final List<String> constructeurs;
     private final List<String> methodes;
+    private final List<String> heritage;
 
-    public ClasseModele(String nom, List<String> attributs, List<String> constructeurs, List<String> methodes) {
+    public ClasseModele(String nom, List<String> attributs, List<String> constructeurs, List<String> methodes, List<String> heritage) {
         this.nom = Objects.requireNonNull(nom, "nom");
         this.attributs = Collections.unmodifiableList(new ArrayList<>(Objects.requireNonNull(attributs, "attributs")));
         this.constructeurs = Collections.unmodifiableList(new ArrayList<>(Objects.requireNonNull(constructeurs, "constructeurs")));
         this.methodes = Collections.unmodifiableList(new ArrayList<>(Objects.requireNonNull(methodes, "methodes")));
+        this.heritage = Collections.unmodifiableList(new ArrayList<>(Objects.requireNonNull(heritage, "hertages")));
     }
 
     public String getNom() {
@@ -33,5 +35,9 @@ public class ClasseModele {
 
     public List<String> getMethodes() {
         return methodes;
+    }
+
+    public List<String> getHeritage() {
+        return heritage;
     }
 }

@@ -33,7 +33,34 @@ public class IntrospectionSAE implements Analyseur {
             methodes.add(methode.getName());
         }
 
-        return new ClasseModele(classe.getSimpleName(), attributs, constructeurs, methodes);
+        // Récupération de l'héritage
+        List<String> heritage = analyserHeritage(classe);
+
+        return new ClasseModele(
+                classe.getSimpleName(),
+                attributs,
+                constructeurs,
+                methodes,
+                heritage);
+    }
+
+    public List<String> analyserHeritage(Class<?> classe){
+
+        List<String> heritage = new ArrayList<>();
+
+        //On recup la classe mere
+        Class<?> classeMere = classe.getSuperclass();
+
+        if (classeMere != null && classeMere != Object.class){
+            heritage.add("extends " + classeMere.getSimpleName());
+        }
+
+        for (Class<?> Interface : classe.getInterfaces()){
+
+            heritage.add("implements " + Interface.getSimpleName());
+        }
+
+        return heritage;
     }
 
 

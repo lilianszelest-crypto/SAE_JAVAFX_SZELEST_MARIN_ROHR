@@ -34,6 +34,11 @@ public class ConsoleVue implements Vue {
             for (String methode : classe.getMethodes()) {
                 System.out.println(" - " + methode);
             }
+
+            System.out.println("Héritage :");
+            for (String heri : classe.getHeritage()) {
+                System.out.println("  " + heri);
+            }
             System.out.println();
         }
         System.out.println("Nombre de classes trouvées : " + modele.getClasses().size());
