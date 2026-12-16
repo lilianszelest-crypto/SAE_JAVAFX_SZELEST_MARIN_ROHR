@@ -51,7 +51,7 @@ public class IntrospectionSAE implements Analyseur {
         //On recup la classe mere
         Class<?> classeMere = classe.getSuperclass();
 
-        if (classeMere != null && classeMere != Object.class){
+        if (classeMere != null){
             heritage.add("extends " + classeMere.getSimpleName());
         }
 
@@ -104,3 +104,7 @@ public class IntrospectionSAE implements Analyseur {
         return classes;
     }
 }
+
+
+
+//&& classeMere != Object.class
