@@ -14,7 +14,18 @@ public class Composite {
         try{
             IntrospectionSAE analyseur = new IntrospectionSAE();
             List<ClasseModele> classe = analyseur.analyserPackage(nomPackage);
-            
+
+            PackageGraphique racine = new PackageGraphique(nomPackage);
+            for (ClasseModele classes : classe) {
+                racine.ajouter(new ClasseGraphique(classes));
+            }
+
+            System.out.println("\n Analyse du Package \n");
+            System.out.println(racine.decrire());
+            System.out.println("Nombre de classes trouvées : " + classe.size());
+
+        } catch (RuntimeException e) {
+            System.out.println("Erreur : " + e.getMessage());
         }
     }
 }
