@@ -2,12 +2,17 @@ package vue;
 
 import modele.ClasseModele;
 
-public class ClasseGraphique implements ElementDiagramme {
+public class ClasseGraphique extends ElementDiagramme {
 
-    private final ClasseModele classe;
+    protected ClasseModele classe;
 
     public ClasseGraphique(ClasseModele c){
         this.classe = c;
+    }
+
+    @Override
+    public boolean ajouter(ElementDiagramme element) {
+        return false;
     }
 
     @Override

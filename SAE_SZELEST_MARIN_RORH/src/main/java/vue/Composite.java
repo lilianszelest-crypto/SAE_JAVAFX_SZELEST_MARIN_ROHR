@@ -15,9 +15,10 @@ public class Composite {
             IntrospectionSAE analyseur = new IntrospectionSAE();
             List<ClasseModele> classe = analyseur.analyserPackage(nomPackage);
 
-            PackageGraphique racine = new PackageGraphique(nomPackage);
+            ElementDiagramme racine = new PackageGraphique(nomPackage);
             for (ClasseModele classes : classe) {
-                racine.ajouter(new ClasseGraphique(classes));
+                ElementDiagramme feuille = new ClasseGraphique(classes);
+                racine.ajouter(feuille);
             }
 
             System.out.println("\n Analyse du Package \n");

@@ -1,5 +1,7 @@
 package vue;
 
-public interface ElementDiagramme {
-    String decrire();
+public abstract class ElementDiagramme {
+    public abstract String decrire();
+
+    public abstract boolean ajouter(ElementDiagramme element);
 }

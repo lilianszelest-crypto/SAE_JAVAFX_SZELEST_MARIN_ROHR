@@ -3,26 +3,28 @@ package vue;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PackageGraphique {
-    private final String nom;
-    private final List<ElementDiagramme> elements = new ArrayList<>();
+public class PackageGraphique extends ElementDiagramme {
+    protected String nom;
+    protected List<ElementDiagramme> elements = new ArrayList<ElementDiagramme>();
 
     public PackageGraphique(String nom) {
         this.nom = nom;
     }
 
-    public void ajouter(ElementDiagramme element){
-        elements.add(element);
+    @Override
+    public boolean ajouter(ElementDiagramme element){
+        return elements.add(element);
     }
 
-    public void retirer(ElementDiagramme element){
-        elements.remove(element);
+    public boolean retirer(ElementDiagramme element){
+        return elements.remove(element);
     }
 
     public ElementDiagramme getEnfant(int position){
         return elements.get(position);
     }
 
+    @Override
     public String decrire(){
         String texte = "Package : " + nom + "\n";
 
