@@ -25,7 +25,7 @@ public class JavaFx extends BorderPane {
         setTop(creerBarreOutils());
         setLeft(creerPanneauExplorateur());
         setCenter(creerZoneTexte());
-        getStylesheets().add(JavaFx.class.getResource("workspace.css").toExternalForm());
+        getStylesheets().add(JavaFx.class.getResource("MonCSS.css").toExternalForm());
     }
 
     private HBox creerBarreOutils() {
@@ -66,7 +66,6 @@ public class JavaFx extends BorderPane {
     }
 
     private TextArea creerZoneTexte() {
-        zoneTexte.setPromptText("Copiez ou collez votre texte ici…");
         zoneTexte.getStyleClass().add("zone-texte");
         return zoneTexte;
     }
