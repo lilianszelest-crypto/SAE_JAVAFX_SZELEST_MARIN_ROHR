@@ -20,10 +20,6 @@ public class PackageGraphique extends ElementDiagramme {
         return elements.remove(element);
     }
 
-    public ElementDiagramme getEnfant(int position){
-        return elements.get(position);
-    }
-
     @Override
     public String decrire(){
         String texte = "Package : " + nom + "\n";

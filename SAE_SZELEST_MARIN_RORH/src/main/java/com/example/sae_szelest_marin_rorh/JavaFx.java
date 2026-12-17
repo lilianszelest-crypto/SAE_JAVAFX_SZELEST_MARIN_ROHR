@@ -21,7 +21,7 @@ public class JavaFx extends BorderPane {
     private final CheckBox afficherParentsEtInterfaces = caseAffichage("Parents et interfaces", true);
 
     public JavaFx() {
-        getStyleClass().add("workspace");
+        getStyleClass().add("MonCSS");
         setTop(creerBarreOutils());
         setLeft(creerPanneauExplorateur());
         setCenter(creerZoneTexte());
@@ -49,8 +49,6 @@ public class JavaFx extends BorderPane {
                 afficherMethodes, afficherParentsEtInterfaces);
         filtres.getStyleClass().add("filtres");
 
-        Region espace = new Region();
-        VBox.setVgrow(espace, Priority.ALWAYS);
 
         Region separateur = new Region();
         separateur.setMinHeight(2);
@@ -58,7 +56,7 @@ public class JavaFx extends BorderPane {
         separateur.setMaxHeight(2);
         separateur.getStyleClass().add("separateur-bleu");
 
-        VBox panneau = new VBox(8, titreExplorateur, espace, separateur, filtres);
+        VBox panneau = new VBox(8, titreExplorateur, separateur, filtres);
         panneau.setPrefWidth(182);
         panneau.setMinWidth(165);
         panneau.getStyleClass().add("panneau-explorateur");

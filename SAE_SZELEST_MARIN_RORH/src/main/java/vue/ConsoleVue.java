@@ -1,20 +1,16 @@
 package vue;
 
 import modele.ClasseModele;
+import modele.Observateur;
 import modele.PackageModele;
 
 import java.util.Scanner;
 import java.util.function.Consumer;
 
-public class ConsoleVue implements Vue {
-    @Override
-    public void demanderNomPackage(Consumer<String> actionAnalyse) {
-        System.out.print("Nom du package à analyser : ");
-        Scanner scanner = new Scanner(System.in);
-        actionAnalyse.accept(scanner.nextLine());
-    }
+public class ConsoleVue implements Observateur {
 
-    @Override
+
+
     public void afficher(PackageModele modele) {
         System.out.println("\n======== Analyse du Package ========\n");
         for (ClasseModele classe : modele.getClasses()) {
@@ -44,8 +40,13 @@ public class ConsoleVue implements Vue {
         System.out.println("Nombre de classes trouvées : " + modele.getClasses().size());
     }
 
-    @Override
+
     public void afficherErreur(String message) {
         System.out.println("Erreur : " + message);
+    }
+
+    @Override
+    public void actualiser(PackageModele modele) {
+        afficher(modele);
     }
 }
