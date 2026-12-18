@@ -59,7 +59,6 @@ public class JavaFX extends Application {
         HBox barre = new HBox(12, titre, champPackage, boutonAnalyser);
         barre.setAlignment(Pos.CENTER_LEFT);
         barre.setPadding(new Insets(12));
-        HBox.setHgrow(champPackage, Priority.ALWAYS);
         return barre;
     }
 
@@ -87,7 +86,6 @@ public class JavaFX extends Application {
 
     private VBox creerZoneResultat(VueGraphique vue) {
         Label titre = new Label("Résultats");
-        VBox.setVgrow(vue, Priority.ALWAYS);
         VBox contenu = new VBox(8, titre, vue);
         contenu.setPadding(new Insets(12));
         return contenu;
