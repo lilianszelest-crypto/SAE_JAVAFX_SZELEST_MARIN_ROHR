@@ -1,45 +1,67 @@
 package modele;
 
+import Analyse.Analyseur;
+
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class PackageModele implements Sujet {
 
-    private final List<ClasseModele> classes = new ArrayList<>();
-    private final List<Observateur> observateurs = new ArrayList<>();
+    private ArrayList<Observateur> observateurs;
+    private List<ClasseModele> classes;
+    private String erreur;
+    private Analyseur analyseur;
 
-    public void ajouterClasse(ClasseModele classe) {
-        classes.add(classe);
-        notifierObservateurs();
+    public PackageModele(Analyseur analyseur) {
+        this.observateurs = new ArrayList<Observateur>();
+        this.classes = new ArrayList<ClasseModele>();
+        this.analyseur = analyseur;
     }
 
-    public void remplacerClasses(List<ClasseModele> nouvellesClasses) {
-        classes.clear();
-        classes.addAll(nouvellesClasses);
+    public void analyser(String nomPackage) {
+        if (nomPackage == null || nomPackage.trim().isEmpty()) {
+            this.classes = new ArrayList<ClasseModele>();
+            this.erreur = "Package introuvable";
+            notifierObservateurs();
+            return;
+        }
+
+        try {
+            this.classes = analyseur.analyserPackage(nomPackage.trim());
+            this.erreur = null;
+        } catch (RuntimeException e) {
+            this.classes = new ArrayList<ClasseModele>();
+            this.erreur = "Erreur : " + e.getMessage();
+        }
         notifierObservateurs();
     }
 
     public List<ClasseModele> getClasses() {
-        return Collections.unmodifiableList(classes);
+        return classes;
+    }
+
+    public String getErreur() {
+        return erreur;
     }
 
     @Override
-    public void ajouterObservateur(Observateur observateur) {
-        if (!observateurs.contains(observateur)) {
-            observateurs.add(observateur);
+    public void ajouterObservateur(Observateur o) {
+        this.observateurs.add(o);
+    }
+
+    @Override
+    public void supprimerObservateur(Observateur o) {
+        int i = this.observateurs.indexOf(o);
+        if (i >= 0) {
+            this.observateurs.remove(i);
         }
     }
 
     @Override
-    public void retirerObservateur(Observateur observateur) {
-        observateurs.remove(observateur);
-    }
-
-    @Override
     public void notifierObservateurs() {
-        for (Observateur observateur : new ArrayList<>(observateurs)) {
-            observateur.actualiser(this);
+        for (int i = 0; i < this.observateurs.size(); i++) {
+            Observateur observer = this.observateurs.get(i);
+            observer.actualiser(this);
         }
     }
 }

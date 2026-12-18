@@ -1,35 +1,30 @@
 package controleur;
 
-import Analyse.Analyseur;
-import modele.ClasseModele;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.scene.control.TextField;
 import modele.PackageModele;
-import vue.Vue;
 
-import java.util.List;
-import java.util.Scanner;
-import java.util.function.Consumer;
+public class Controleur implements EventHandler<ActionEvent> {
 
-public class Controleur {
-    private final Analyseur analyseur;
-    private PackageModele m ;
+    private PackageModele model;
+    private TextField champPackage;
 
-    public Controleur(Analyseur analyseur, PackageModele m) {
-        this.analyseur = analyseur;
-        this.m = m;
+    public Controleur(PackageModele m) {
+        this.model = m;
     }
 
-    public void lancerAnalyse(String nomPackage){
-        try {
-            List<ClasseModele> classes = analyseur.analyserPackage(nomPackage);
-            m.remplacerClasses(classes);
-        } catch (RuntimeException e) {
-            //vue.afficherErreur(e.getMessage());
-        }
+    public Controleur(PackageModele m, TextField champPackage) {
+        this.model = m;
+        this.champPackage = champPackage;
     }
 
-    public static void demanderNomPackage(Consumer<String> actionAnalyse) {
-        System.out.print("Nom du package à analyser : ");
-        Scanner scanner = new Scanner(System.in);
-        actionAnalyse.accept(scanner.nextLine());
+    public void analyser(String nomPackage) {
+        model.analyser(nomPackage);
+    }
+
+    @Override
+    public void handle(ActionEvent e) {
+        model.analyser(champPackage.getText());
     }
 }

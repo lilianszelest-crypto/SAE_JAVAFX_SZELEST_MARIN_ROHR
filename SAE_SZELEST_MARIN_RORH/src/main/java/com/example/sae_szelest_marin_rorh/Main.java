@@ -1,17 +1,21 @@
 package com.example.sae_szelest_marin_rorh;
 
-import controleur.Controleur;
 import Analyse.IntrospectionSAE;
+import controleur.Controleur;
 import modele.PackageModele;
 import vue.ConsoleVue;
-import vue.Vue;
+
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        PackageModele modele = new PackageModele();
+        PackageModele modele = new PackageModele(new IntrospectionSAE());
         ConsoleVue vue = new ConsoleVue();
         modele.ajouterObservateur(vue);
-        Controleur controleur = new Controleur(new IntrospectionSAE(), modele);
-        controleur.demanderNomPackage(controleur::lancerAnalyse);
+
+        Controleur controleur = new Controleur(modele);
+        System.out.print("Nom du package à analyser : ");
+        Scanner scanner = new Scanner(System.in);
+        controleur.analyser(scanner.nextLine());
     }
 }

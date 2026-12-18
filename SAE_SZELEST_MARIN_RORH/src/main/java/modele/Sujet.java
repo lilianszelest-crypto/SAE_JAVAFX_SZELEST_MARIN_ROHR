@@ -1,9 +1,9 @@
 package modele;
 
 public interface Sujet {
-    void ajouterObservateur(Observateur observateur);
+    void ajouterObservateur(Observateur o);
 
-    void retirerObservateur(Observateur observateur);
+    void supprimerObservateur(Observateur o);
 
     void notifierObservateurs();
 }
