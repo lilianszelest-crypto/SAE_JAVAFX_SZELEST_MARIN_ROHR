@@ -70,12 +70,6 @@ public class JavaFX extends Application {
         afficherMethodes.setSelected(true);
         afficherHeritage.setSelected(true);
 
-        afficherClasses.setOnAction(e -> mettreAJourFiltres(vue));
-        afficherAttributs.setOnAction(e -> mettreAJourFiltres(vue));
-        afficherConstructeurs.setOnAction(e -> mettreAJourFiltres(vue));
-        afficherMethodes.setOnAction(e -> mettreAJourFiltres(vue));
-        afficherHeritage.setOnAction(e -> mettreAJourFiltres(vue));
-
         VBox filtres = new VBox(10, afficherClasses, afficherAttributs, afficherConstructeurs,
                 afficherMethodes, afficherHeritage);
         VBox panneau = new VBox(12, titre, new Separator(), filtres);
@@ -91,13 +85,5 @@ public class JavaFX extends Application {
         return contenu;
     }
 
-    private void mettreAJourFiltres(VueGraphique vue) {
-        vue.setFiltres(
-                afficherClasses.isSelected(),
-                afficherAttributs.isSelected(),
-                afficherConstructeurs.isSelected(),
-                afficherMethodes.isSelected(),
-                afficherHeritage.isSelected()
-        );
-    }
+
 }
