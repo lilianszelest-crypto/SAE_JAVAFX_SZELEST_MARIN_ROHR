@@ -19,7 +19,7 @@ import javafx.stage.Stage;
 import modele.PackageModele;
 import vue.VueGraphique;
 
-public class HelloApplication extends Application {
+public class JavaFX extends Application {
 
     private final TextField champPackage = new TextField();
     private final Button boutonAnalyser = new Button("Analyser");

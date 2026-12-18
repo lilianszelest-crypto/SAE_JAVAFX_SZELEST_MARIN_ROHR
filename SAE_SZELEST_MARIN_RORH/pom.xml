@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.sae_szelest_marin_rorh/com.example.sae_szelest_marin_rorh.HelloApplication
+                                com.example.sae_szelest_marin_rorh/com.example.sae_szelest_marin_rorh.JavaFX
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
