@@ -1,0 +1,67 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "Analyse" {
+  class IntrospectionSAE {
+    + analyserClasse(classe : Class<?>) : void
+    + analyserPackage(nomPackage : String) : void
+  }
+
+  class Personne {
+    - nom : String
+    - age : int
+    + afficher() : void
+    + getNom() : String
+  }
+}
+
+package "controleur" {
+  class Controleur {
+    - analyseur : IntrospectionSAE
+    - vue : vueConsole
+    + Controleur()
+    + lancerAnalyse(nomPackage : String) : void
+  }
+}
+
+package "modele" {
+  class PackageModele {
+    - classes : List<ClasseModele>
+    + ajouterClasse(classe : ClasseModele) : void
+    + getClasses() : List<ClasseModele>
+  }
+
+  class ClasseModele {
+    - nom : String
+    - attributs : List<String>
+    - constructeurs : List<String>
+    - methodes : List<String>
+    + ClasseModele(nom : String, attributs : List<String>, constructeurs : List<String>, methodes : List<String>)
+    + getNom() : String
+    + getAttributs() : List<String>
+    + getConstructeurs() : List<String>
+    + getMethodes() : List<String>
+  }
+}
+
+package "vue" {
+  class vueConsole {
+    + afficher(modele : PackageModele) : void
+  }
+}
+
+class Main {
+  + {static} main(args : String[]) : void
+}
+
+' --- Application ---
+Controleur --> IntrospectionSAE : analyseur
+Controleur --> vueConsole : vue
+Controleur --> PackageModele
+vueConsole --> PackageModele
+vueConsole --> ClasseModele
+PackageModele o-- "0..*" ClasseModele : classes
+Main --> IntrospectionSAE
+
+
+@enduml

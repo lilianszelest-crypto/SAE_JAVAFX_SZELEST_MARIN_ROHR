@@ -1,0 +1,5 @@
+Itération 1 : choix de conception
+
+MVC :
+
+Faire fonctionner les 2 premières fonctionnalités en commençant par affiché René la taupe dans la console

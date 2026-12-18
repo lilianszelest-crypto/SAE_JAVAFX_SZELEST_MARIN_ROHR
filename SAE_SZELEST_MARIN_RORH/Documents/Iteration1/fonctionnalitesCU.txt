@@ -1,0 +1,18 @@
+ITERATION 1 - Socle : charger un package et lire les classes
+
+
+FONCTIONNALITES ET CAS D'UTILISATION
+
+F1 - Sélectionner un package Java  (CU-1 : Sélectionner un package Java)
+  Critères de validation (tests) :
+   - Un dossier de .class valide donne une liste non vide de classes
+   - Un dossier vide ou invalide : le statut du Diagramme passe à ERREUR et les observateurs sont notifiés
+   - Annuler la sélection ne change rien
+
+F2 - Récupérer attributs, constructeurs, méthodes  (CU-2 : Récupérer attributs, constructeurs, méthodes)
+  Critères de validation (tests) :
+   - Une classe de test : attributs, constructeurs et méthodes récupérés avec le bon nom, type et visibilité
+   - Une classe illisible est ignorée, les autres sont traitées
+   - Une interface et une enum sont reconnues (TypeClasse)
+
+
