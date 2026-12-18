@@ -1,0 +1,107 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+
+interface Sujet {
+  +ajouterObservateur(o: Observateur)
+  +supprimerObservateur(o: Observateur)
+  +notifierObservateurs()
+}
+
+interface Observateur {
+  +actualiser(s: Sujet)
+}
+
+interface Analyseur {
+  +analyserPackage(nom: String): List<ClasseModele>
+}
+
+class PackageModele {
+  -erreur: String
+  +analyser(nomPackage: String)
+  +getClasses(): List<ClasseModele>
+  +getErreur(): String
+}
+
+class ClasseModele {
+  -nom: String
+  -attributs: List<String>
+  -constructeurs: List<String>
+  -methodes: List<String>
+  -heritage: List<String>
+  +getNom(): String
+  +getAttributs(): List<String>
+  +getConstructeurs(): List<String>
+  +getMethodes(): List<String>
+  +getHeritage(): List<String>
+}
+
+class IntrospectionSAE {
+  +analyserClasse(c: Class): ClasseModele
+  +analyserHeritage(c: Class): List<String>
+  +analyserPackage(nom: String): List<ClasseModele>
+}
+
+class Controleur {
+  -champPackage: TextField
+  +analyser(nomPackage: String)
+  +handle(e: ActionEvent)
+}
+
+
+
+class ConsoleVue {
+  +actualiser(s: Sujet)
+}
+
+abstract class ElementDiagramme {
+  {abstract} +decrire(): String
+  {abstract} +ajouter(e: ElementDiagramme): boolean
+}
+
+class ClasseGraphique {
+  +decrire(): String
+  +ajouter(e: ElementDiagramme): boolean
+}
+
+class PackageGraphique {
+  -nom: String
+  +ajouter(e: ElementDiagramme): boolean
+  +retirer(e: ElementDiagramme): boolean
+  +decrire(): String
+}
+
+class JavaFX {
+  +start(stage: Stage)
+}
+
+class TextArea <<JavaFX>>
+class Application <<JavaFX>>
+interface "EventHandler<ActionEvent>" as EventHandler
+
+' Héritage / implémentation
+PackageModele ..|> Sujet
+VueGraphique ..|> Observateur
+ConsoleVue ..|> Observateur
+IntrospectionSAE ..|> Analyseur
+Controleur ..|> EventHandler
+VueGraphique --|> TextArea
+JavaFX --|> Application
+ClasseGraphique --|> ElementDiagramme
+PackageGraphique --|> ElementDiagramme
+
+' Associations
+PackageModele "1" o-- "*" Observateur : observateurs
+PackageModele "1" *-- "*" ClasseModele : classes
+PackageModele --> Analyseur : analyseur
+Controleur --> PackageModele : model
+VueGraphique --> PackageModele : mod
+ClasseGraphique --> ClasseModele : classe
+PackageGraphique "1" o-- "*" ElementDiagramme : elements
+Observateur ..> Sujet
+
+' Dépendances de création
+JavaFX ..> PackageModele : <<crée>>
+JavaFX ..> VueGraphique : <<crée>>
+JavaFX ..> Controleur : <<crée>>
+@enduml
