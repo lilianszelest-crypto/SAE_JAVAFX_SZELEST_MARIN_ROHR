@@ -15,6 +15,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import modele.ClasseModele;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class JavaFx extends BorderPane {
@@ -26,36 +27,30 @@ public class JavaFx extends BorderPane {
     private final CheckBox afficherConstructeurs = new CheckBox("Constructeurs");
     private final CheckBox afficherMethodes = new CheckBox("Méthodes");
     private final CheckBox afficherHeritage = new CheckBox("Héritage");
-    private List<ClasseModele> classesAnalysees = List.of();
+    private List<ClasseModele> classesAnalysees = new ArrayList<>();
     private boolean analyseEffectuee;
 
     public JavaFx() {
         setTop(creerBarreOutils());
-        setLeft(creerPanneauExplorateur());
+        setLeft(creerPanneauFiltres());
         setCenter(creerZoneResultat());
     }
 
     private HBox creerBarreOutils() {
         Label titre = new Label("Analyseur de package");
-
-        champPackage.setPromptText("Nom du package, par exemple : TestSAE");
-
         Button boutonAnalyser = new Button("Analyser");
         boutonAnalyser.setOnAction(event -> analyserPackage());
         champPackage.setOnAction(event -> analyserPackage());
 
         HBox barre = new HBox(12, titre, champPackage, boutonAnalyser);
         barre.setAlignment(Pos.CENTER_LEFT);
-        barre.setPadding(new Insets(10, 16, 10, 16));
+        barre.setPadding(new Insets(12));
         HBox.setHgrow(champPackage, Priority.ALWAYS);
         return barre;
     }
 
-    private VBox creerPanneauExplorateur() {
-        Label titreExplorateur = new Label("Explorateur");
-
-        Label titreAffichage = new Label("Affichage");
-
+    private VBox creerPanneauFiltres() {
+        Label titre = new Label("Filtres d’affichage");
         afficherClasses.setSelected(true);
         afficherAttributs.setSelected(true);
         afficherConstructeurs.setSelected(true);
@@ -69,50 +64,42 @@ public class JavaFx extends BorderPane {
 
         VBox filtres = new VBox(10, afficherClasses, afficherAttributs, afficherConstructeurs,
                 afficherMethodes, afficherHeritage);
-
-        VBox panneau = new VBox(14, titreExplorateur, new Separator(), titreAffichage, filtres);
-        panneau.setPadding(new Insets(18, 14, 18, 14));
-        panneau.setPrefWidth(205);
-        panneau.setMinWidth(180);
+        VBox panneau = new VBox(12, titre, new Separator(), filtres);
+        panneau.setPadding(new Insets(12));
+        panneau.setPrefWidth(200);
         return panneau;
     }
 
     private VBox creerZoneResultat() {
         Label titre = new Label("Résultats");
-
-        Label description = new Label("Les informations du package analysé apparaîtront ici.");
-
         zoneResultat.setEditable(false);
         zoneResultat.setWrapText(true);
-        zoneResultat.setPromptText("Saisissez un package puis cliquez sur Analyser.");
         VBox.setVgrow(zoneResultat, Priority.ALWAYS);
 
-        VBox contenu = new VBox(8, titre, description, zoneResultat);
-        contenu.setPadding(new Insets(22));
+        VBox contenu = new VBox(8, titre, zoneResultat);
+        contenu.setPadding(new Insets(12));
         return contenu;
     }
 
     private void analyserPackage() {
         String nomPackage = champPackage.getText().trim();
         if (nomPackage.isEmpty()) {
-            zoneResultat.setText("Veuillez saisir le nom d’un package.");
+            zoneResultat.setText("Package introuvable");
             return;
         }
 
         try {
-            // Garder les classes en mémoire permet de changer les filtres sans relancer l’analyse.
             classesAnalysees = analyseur.analyserPackage(nomPackage);
             analyseEffectuee = true;
             actualiserResultat();
         } catch (RuntimeException e) {
-            classesAnalysees = List.of();
+            classesAnalysees = new ArrayList<>();
             analyseEffectuee = false;
             zoneResultat.setText("Erreur : " + e.getMessage());
         }
     }
 
     private void actualiserResultat() {
-        // Les cases à cocher reconstruisent l’affichage à partir du dernier résultat.
         if (analyseEffectuee) {
             zoneResultat.setText(decrireClasses(classesAnalysees));
         }
@@ -125,7 +112,6 @@ public class JavaFx extends BorderPane {
 
         StringBuilder resultat = new StringBuilder();
         for (ClasseModele classe : classes) {
-            // Chaque section est ajoutée uniquement si son filtre est activé.
             if (afficherClasses.isSelected()) {
                 resultat.append("Classe : ").append(classe.getNom()).append('\n');
             }
